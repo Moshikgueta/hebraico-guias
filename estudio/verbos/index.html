@@ -1,0 +1,180 @@
+<!doctype html><html lang=pt-BR><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Estúdio · 5 verbos</title>
+<link rel=preconnect href=https://fonts.googleapis.com><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600&family=Instrument+Sans:wght@400;600&family=Noto+Sans+Hebrew:wght@700&display=swap" rel=stylesheet>
+<style>
+:root{--navy:#0E3B43;--teal:#12665C;--mint:#8FD6C8;--gold:#B8862F;--cream:#FBF9F5;--ink:#1B211F;--mut:#5F6A66;--line:#E4E0D6}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Instrument Sans',system-ui;background:var(--cream);color:var(--ink);-webkit-text-size-adjust:100%}
+header{background:var(--navy);color:#fff;padding:22px 18px 26px}
+header small{color:var(--mint);font-weight:600;letter-spacing:.12em;font-size:12px}
+h1{font-family:'Bricolage Grotesque';font-size:28px;letter-spacing:-.02em;margin-top:6px}
+header p{color:#DCEAE7;margin-top:8px;font-size:15px;line-height:1.45}
+.tabs{display:flex;gap:8px;padding:14px 16px;position:sticky;top:0;background:var(--cream);z-index:5;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--line);background:#fff;font:600 15px 'Instrument Sans';color:var(--ink)}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+section{padding:18px 16px 60px;max-width:760px;margin:0 auto}
+.dica{background:#E4F1EE;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.5;color:#1d3b36}
+.dica b{color:var(--teal)}
+h2{font-family:'Bricolage Grotesque';font-size:22px;margin:24px 0 10px}
+.card{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.card .lb{font-weight:600;font-size:12px;letter-spacing:.1em;color:var(--gold);text-transform:uppercase;display:flex;justify-content:space-between}
+.card .pt{font-size:18px;margin-top:6px;line-height:1.4}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.par div{background:#F3F0E9;border-radius:12px;padding:10px}
+.par small{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.he{font-family:'Noto Sans Hebrew';direction:rtl;unicode-bidi:isolate;font-size:22px;display:block;margin-top:4px}
+.tr{font-size:14px;color:var(--teal);font-weight:600}
+.formas{margin-top:10px;display:grid;gap:6px}
+.formas div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;background:#F3F0E9;border-radius:10px;padding:8px 12px}
+.formas .he{margin:0;font-size:22px}
+.co{font-size:14px;color:var(--mut);margin-top:8px;line-height:1.45}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:0;font:600 16px 'Instrument Sans';background:var(--navy);color:#fff;margin:10px 8px 0 0}
+.btn.sec{background:#fff;color:var(--navy);border:2px solid var(--line)}
+.btn[disabled]{opacity:.4}
+.ok{color:var(--teal);font-weight:600}
+.st{font-size:14px;color:var(--mut);margin-top:8px}
+.hidden{display:none}
+.bl{border-radius:20px;padding:16px 18px;margin-top:12px;border-left:8px solid;background:#F7EFDF;border-color:var(--gold)}
+.bl.c{background:#EAF0F1;border-color:var(--navy)}
+.bl .k{font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.bl .fala{font-family:'Bricolage Grotesque';font-size:22px;line-height:1.3;margin-top:6px}
+.bl .tela{margin-top:8px;font-size:15px;color:var(--teal);font-weight:600}
+/* teleprompter */
+#tp{position:fixed;inset:0;background:#000;color:#fff;z-index:50;display:none;flex-direction:column;overflow:auto}
+#tp video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:.35}
+#tpTop{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 14px 8px;gap:8px}
+#tpTop button{min-height:44px;padding:0 14px;border-radius:10px;border:0;font:600 15px 'Instrument Sans';background:rgba(255,255,255,.15);color:#fff}
+#tpN{font-weight:600;font-size:14px;text-align:center}
+#tpRec{position:fixed;z-index:3;right:16px;top:calc(env(safe-area-inset-top) + 64px);background:#B3261E;color:#fff;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;display:none}
+#tpTxt{position:relative;z-index:2;padding:6px 22px 0;text-shadow:0 2px 12px #000}
+#tpTxt .pt{font-family:'Bricolage Grotesque';font-size:clamp(28px,7.5vw,54px);line-height:1.15}
+#tpTxt .linha{margin-top:18px}
+#tpTxt .g{font-size:15px;font-weight:600;color:var(--mint);letter-spacing:.06em;text-transform:uppercase}
+#tpTxt .he{font-size:clamp(40px,11vw,76px);color:#E6C98D;line-height:1.25;margin-top:2px}
+#tpTxt .tr{font-size:clamp(20px,5.5vw,30px);color:#fff;font-weight:600}
+#tpTxt .pausa{color:#888;font-size:16px;margin-top:10px}
+#tpCo{position:relative;z-index:2;padding:16px 22px 150px;color:var(--mint);font-size:16px;line-height:1.4}
+#tpNav{position:fixed;z-index:4;left:0;right:0;bottom:0;padding:12px 14px calc(env(safe-area-inset-bottom) + 14px);display:flex;gap:10px;background:linear-gradient(transparent,#000 35%)}
+#tpNav button{flex:1;min-height:58px;border-radius:14px;border:0;font:600 18px 'Instrument Sans';background:rgba(255,255,255,.18);color:#fff}
+#tpNav .rec{background:#B3261E;flex:1.4}
+#tpNav .nx{background:var(--mint);color:var(--navy)}
+</style>
+<header><small>HEBRAICO FLUENTE · ESTÚDIO</small><h1>5 verbos em hebraico</h1>
+<p>São 12 gravações: 2 na câmera, 5 frases do reel e 5 verbos para o PDF. Abra o teleprompter, grave, ouça, e no fim toque em <b>Enviar tudo</b> e mande para o Claude.</p></header>
+<div class=tabs><button id=t0 class=on>📜 Roteiro</button><button id=t1>🎥 Câmera</button><button id=t2>🎙️ Reel</button><button id=t3>📄 PDF</button></div>
+
+<section id=s0>
+ <div class=dica>O reel inteiro, na ordem. <b style="color:#0E3B43">Azul</b> = você na câmera · <b style="color:#B8862F">Dourado</b> = só a sua voz por cima da animação.</div>
+ <div id=rot></div>
+</section>
+<section id=s1 class=hidden>
+ <div class=dica><b>Como gravar:</b> celular em pé, na altura dos olhos, de frente para a janela. O texto fica no topo, perto da câmera. Toque em <b>● Gravar</b>, fale olhando para a lente e toque em <b>■ Parar</b>. Pode gravar quantas vezes quiser: eu escolho a melhor.</div>
+ <div id=l1></div><button class=btn data-abrir=1>▶ Abrir teleprompter</button>
+ <h2>Vídeos gravados</h2><div id=vids class=st>Nenhum ainda.</div>
+</section>
+<section id=s2 class=hidden>
+ <div class=dica><b>Narração:</b> lugar silencioso, celular a uns 20 cm da boca. Diga a frase em português, depois a forma de <b>homem</b>, <b>pausa de meio segundo</b>, e a forma de <b>mulher</b>. Fale sorrindo: o sorriso aparece na voz.</div>
+ <div id=l2></div><button class=btn data-abrir=2>▶ Abrir teleprompter</button>
+</section>
+<section id=s3 class=hidden>
+ <div class=dica><b>Um verbo por gravação.</b> Leia as 5 formas de cima para baixo, com <b>2 segundos de silêncio</b> entre elas, devagar e bem claro, como numa aula. Eu corto cada forma no silêncio e coloco no PDF. Não precisa dizer o português.</div>
+ <div id=l3></div><button class=btn data-abrir=3>▶ Abrir teleprompter</button>
+</section>
+<section style="padding-top:0"><button class=btn id=tudo>⬆ Enviar tudo para o Claude</button><div class=st id=stTudo></div></section>
+
+<div id=tp><video id=cam playsinline muted></video>
+ <div id=tpTop><button id=fechar>✕ Fechar</button><span id=tpN></span><button id=ouvir>▶ Ouvir</button></div>
+ <div id=tpRec>● GRAVANDO</div>
+ <div id=tpTxt></div><div id=tpCo></div>
+ <div id=tpNav><button id=ant>←</button><button id=grava class=rec>● Gravar</button><button id=prox class=nx>→</button></div>
+</div>
+
+<script>
+const H='Se você é homem',M='Se você é mulher';
+// grupo 1: câmera (vídeo)
+const CAM=[
+ {id:'cam-gancho',rot:'Gancho',pt:'Em hebraico, o "eu quero" de um homem é diferente do de uma mulher. Olha só.',co:'Olhando na lente, tom de curiosidade. Levante o dedo no "olha só".'},
+ {id:'cam-chamada',rot:'Chamada',pt:'Quer os 5 verbos com todas as formas e a minha pronúncia? Comenta VERBOS que eu te mando o PDF.',co:'Aponte para baixo no "comenta VERBOS". Sorria no fim.'}];
+// grupo 2: frases do reel (áudio)
+const REEL=[
+ {id:'reel-1-querer',rot:'Querer',pt:'Eu quero um café:',m:['אֲנִי רוֹצֶה קָפֶה','aní rotsé kafé'],f:['אֲנִי רוֹצָה קָפֶה','aní rotsá kafé']},
+ {id:'reel-2-ir',rot:'Ir',pt:'Eu vou para a praia:',m:['אֲנִי הוֹלֵךְ לַיָּם','aní holéch layám'],f:['אֲנִי הוֹלֶכֶת לַיָּם','aní holéchet layám']},
+ {id:'reel-3-falar',rot:'Falar',pt:'Eu falo um pouco de hebraico:',m:['אֲנִי מְדַבֵּר קְצָת עִבְרִית','aní medabér ktsat ivrít'],f:['אֲנִי מְדַבֶּרֶת קְצָת עִבְרִית','aní medabéret ktsat ivrít']},
+ {id:'reel-4-fazer',rot:'Fazer',pt:'E até o "você" muda. O que você está fazendo?',m:['מָה אַתָּה עוֹשֶׂה?','ma atá ossé?'],f:['מָה אַתְּ עוֹשָׂה?','ma at ossá?']},
+ {id:'reel-5-comer',rot:'Comer',pt:'Eu como falafel:',m:['אֲנִי אוֹכֵל פָלָאפֶל','aní ochél faláfel'],f:['אֲנִי אוֹכֶלֶת פָלָאפֶל','aní ochélet faláfel']}];
+// grupo 3: verbos do PDF (áudio, 5 formas por gravação)
+const PDF=[
+ {id:'pdf-1-querer',rot:'Querer',pt:'querer',fs:[['infinitivo','לִרְצוֹת','lirtsót'],['ele','רוֹצֶה','rotsé'],['ela','רוֹצָה','rotsá'],['eles','רוֹצִים','rotsím'],['elas','רוֹצוֹת','rotsót']]},
+ {id:'pdf-2-ir',rot:'Ir',pt:'ir',fs:[['infinitivo','לָלֶכֶת','laléchet'],['ele','הוֹלֵךְ','holéch'],['ela','הוֹלֶכֶת','holéchet'],['eles','הוֹלְכִים','holchím'],['elas','הוֹלְכוֹת','holchót']]},
+ {id:'pdf-3-falar',rot:'Falar',pt:'falar',fs:[['infinitivo','לְדַבֵּר','ledabér'],['ele','מְדַבֵּר','medabér'],['ela','מְדַבֶּרֶת','medabéret'],['eles','מְדַבְּרִים','medabrím'],['elas','מְדַבְּרוֹת','medabrót']]},
+ {id:'pdf-4-fazer',rot:'Fazer',pt:'fazer',fs:[['infinitivo','לַעֲשׂוֹת','laassót'],['ele','עוֹשֶׂה','ossé'],['ela','עוֹשָׂה','ossá'],['eles','עוֹשִׂים','ossím'],['elas','עוֹשׂוֹת','ossót']]},
+ {id:'pdf-5-comer',rot:'Comer',pt:'comer',fs:[['infinitivo','לֶאֱכוֹל','leechól'],['ele','אוֹכֵל','ochél'],['ela','אוֹכֶלֶת','ochélet'],['eles','אוֹכְלִים','ochlím'],['elas','אוֹכְלוֹת','ochlót']]}];
+const GR={1:CAM,2:REEL,3:PDF};
+const $=id=>document.getElementById(id);
+const he=(t,c='')=>`<span class="he ${c}" lang=he>${t}</span>`;
+
+// roteiro
+const ROT=[['c','0 a 3 s · Gancho (câmera)',CAM[0].pt,'Texto grande: o "eu quero" muda 🙋‍♂️🙋‍♀️'],
+ ...REEL.map((r,i)=>['v',`${3+i*4} a ${7+i*4} s · ${r.rot}`,`${r.pt} ${r.m[1]}... ${r.f[1]}`,`Duas colunas: ${r.m[0]} | ${r.f[0]}`]),
+ ['c','23 a 27 s · Chamada (câmera)',CAM[1].pt,'Comente VERBOS 👇 e a capa do PDF']];
+$('rot').innerHTML=ROT.map(r=>`<div class="bl ${r[0]}"><div class=k>${r[1]}</div><div class=fala>"${r[2]}"</div><div class=tela>📱 ${r[3]}</div></div>`).join('');
+
+// listas
+function cartao(g,x,i){let corpo='';
+ if(g===1) corpo=`<div class=pt>${x.pt}</div><div class=co>${x.co}</div>`;
+ if(g===2) corpo=`<div class=pt>${x.pt}</div><div class=par><div><small>${H}</small>${he(x.m[0])}<span class=tr>${x.m[1]}</span></div><div><small>${M}</small>${he(x.f[0])}<span class=tr>${x.f[1]}</span></div></div>`;
+ if(g===3) corpo=`<div class=formas>${x.fs.map(f=>`<div><span><small style="color:var(--mut)">${f[0]}</small> <span class=tr>${f[2]}</span></span>${he(f[1])}</div>`).join('')}</div>`;
+ return `<div class=card><div class=lb><span>${i+1} · ${x.rot}</span><span class=s data-id=${x.id}></span></div>${corpo}</div>`}
+[1,2,3].forEach(g=>$('l'+g).innerHTML=GR[g].map((x,i)=>cartao(g,x,i)).join(''));
+['0','1','2','3'].forEach(n=>$('t'+n).onclick=()=>{['0','1','2','3'].forEach(m=>{$('t'+m).classList.toggle('on',m===n);$('s'+m).classList.toggle('hidden',m!==n)});scrollTo(0,0)});
+
+// armazenamento no aparelho
+let db;const abre=new Promise(r=>{const q=indexedDB.open('estudio-verbos',1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>{db=q.result;r()};q.onerror=()=>r()});
+const put=(k,v)=>new Promise(r=>{try{const t=db.transaction('f','readwrite');t.objectStore('f').put(v,k);t.oncomplete=r;t.onerror=r}catch(e){r()}});
+const get=k=>new Promise(r=>{try{const q=db.transaction('f').objectStore('f').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r()}catch(e){r()}});
+const keys=()=>new Promise(r=>{try{const q=db.transaction('f').objectStore('f').getAllKeys();q.onsuccess=()=>r(q.result);q.onerror=()=>r([])}catch(e){r([])}});
+const ext=t=>/mp4/.test(t)?(/video/.test(t)?'mp4':'m4a'):/webm/.test(t)?'webm':/ogg/.test(t)?'ogg':'m4a';
+const tipoA=()=>['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
+const tipoV=()=>['video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
+async function enviar(arqs){ if(navigator.canShare&&navigator.canShare({files:arqs})){try{await navigator.share({files:arqs,title:'5 verbos'});return}catch(e){if(e.name==='AbortError')return}}
+ arqs.forEach(f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()})}
+async function status(){await abre;const ks=await keys();
+ document.querySelectorAll('.s').forEach(s=>{const n=ks.filter(k=>String(k).startsWith(s.dataset.id)).length;s.innerHTML=n?`<span class=ok>✓ gravado${n>1?' ('+n+')':''}</span>`:''});
+ const vs=ks.filter(k=>String(k).startsWith('cam-'));
+ $('vids').innerHTML=vs.length?vs.map(k=>`<div class=card><div class=lb><span>${k}</span></div><button class="btn sec" data-v="${k}" data-a=ver>▶ Ver</button><button class=btn data-v="${k}" data-a=env>⬆ Enviar</button></div>`).join(''):'Nenhum ainda.'}
+$('vids').addEventListener('click',async e=>{const bt=e.target.closest('button');if(!bt)return;const b=await get(bt.dataset.v);if(!b)return;
+ if(bt.dataset.a==='ver'){const w=window.open(URL.createObjectURL(b),'_blank');if(!w)location.href=URL.createObjectURL(b)}
+ else enviar([new File([b],`${bt.dataset.v}.${ext(b.type)}`,{type:b.type})])});
+
+// teleprompter
+let g=1,k=0,camS=null,micS=null,rec=null,ch=[];
+function tela(){const x=GR[g][k];$('tpN').textContent=`${k+1}/${GR[g].length} · ${x.rot}`;
+ let t='';
+ if(g===1) t=`<div class=pt>${x.pt}</div>`;
+ if(g===2) t=`<div class=pt>${x.pt}</div><div class=linha><div class=g>🙋‍♂️ homem</div>${he(x.m[0])}<div class=tr>${x.m[1]}</div></div><div class=pausa>(pausa)</div><div class=linha><div class=g>🙋‍♀️ mulher</div>${he(x.f[0])}<div class=tr>${x.f[1]}</div></div>`;
+ if(g===3) t=`<div class=pt>${x.pt}</div>`+x.fs.map((f,i)=>`${i?'<div class=pausa>(2 segundos)</div>':''}<div class=linha><div class=g>${f[0]}</div>${he(f[1])}<div class=tr>${f[2]}</div></div>`).join('');
+ $('tpTxt').innerHTML=t;$('tpCo').textContent=x.co||'';
+ $('ant').disabled=k===0;$('prox').textContent=k===GR[g].length-1?'Fim ✓':'→';$('tp').scrollTop=0;atualizaOuvir()}
+async function atualizaOuvir(){const ks=await keys();const id=GR[g][k].id;$('ouvir').disabled=!ks.some(x=>String(x).startsWith(id))}
+async function ultima(id){const ks=(await keys()).filter(x=>String(x).startsWith(id)).sort();return ks.length?get(ks[ks.length-1]):null}
+document.querySelectorAll('[data-abrir]').forEach(b=>b.onclick=async()=>{g=+b.dataset.abrir;k=0;tela();$('tp').style.display='flex';$('cam').style.display=g===1?'block':'none';
+ try{ if(g===1){camS=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1080},height:{ideal:1920}},audio:true});$('cam').srcObject=camS;$('cam').play()}
+  else micS=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true}})
+ }catch(e){alert('Permita o uso da '+(g===1?'câmera e do microfone':'do microfone')+' para gravar.')}});
+$('fechar').onclick=()=>{if(rec)rec.stop();[camS,micS].forEach(s=>s&&s.getTracks().forEach(t=>t.stop()));camS=micS=null;$('tp').style.display='none';status()};
+$('ant').onclick=()=>{if(rec)return;if(k>0){k--;tela()}};
+$('prox').onclick=()=>{if(rec)return;if(k<GR[g].length-1){k++;tela()}else $('fechar').onclick()};
+$('ouvir').onclick=async()=>{const b=await ultima(GR[g][k].id);if(!b)return;if(g===1){const w=window.open(URL.createObjectURL(b),'_blank');if(!w)location.href=URL.createObjectURL(b)}else new Audio(URL.createObjectURL(b)).play()};
+$('grava').onclick=async()=>{ if(rec){rec.stop();return}
+ const s=g===1?camS:micS;if(!s)return;const tp=g===1?tipoV():tipoA();
+ rec=new MediaRecorder(s,tp?{mimeType:tp}:{});ch=[];const id=GR[g][k].id;
+ rec.ondataavailable=d=>d.data.size&&ch.push(d.data);
+ rec.onstop=async()=>{const b=new Blob(ch,{type:rec.mimeType||(g===1?'video/mp4':'audio/mp4')});const n=(await keys()).filter(x=>String(x).startsWith(id)).length+1;
+  await put(`${id}-take${n}`,b);rec=null;$('grava').textContent='● Gravar de novo';$('tpRec').style.display='none';atualizaOuvir()};
+ rec.start();$('grava').textContent='■ Parar';$('tpRec').style.display='block'};
+$('tudo').onclick=async()=>{await abre;const ks=(await keys()).sort();if(!ks.length){$('stTudo').textContent='Grave pelo menos uma coisa primeiro.';return}
+ const fs=[];for(const x of ks){const b=await get(x);if(b)fs.push(new File([b],`${x}.${ext(b.type)}`,{type:b.type}))}
+ const feitos=[...CAM,...REEL,...PDF].filter(x=>ks.some(y=>String(y).startsWith(x.id))).length;
+ $('stTudo').textContent=`${feitos} de 12 gravações prontas · ${fs.length} arquivos.`;enviar(fs)};
+status();
+</script>
